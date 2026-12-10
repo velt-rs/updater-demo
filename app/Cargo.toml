@@ -1,0 +1,34 @@
+[package]
+name = "updater-demo"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Test app for Velt's app updater (Windows installer updates)"
+authors = ["Velt"]
+license = "MIT"
+
+[dependencies]
+velt = { version = "0.2", features = ["updater"] }
+
+[build-dependencies]
+velt-build = "0.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
+
+[profile.dist]
+inherits = "release"
+
+# All velt crates from the branch under test.
+[patch.crates-io]
+velt = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-core = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-render = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-text = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-ui = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-shell = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-update = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
+velt-build = { git = "https://github.com/velt-rs/velt", branch = "feat/windows-updates" }
