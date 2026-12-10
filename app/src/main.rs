@@ -7,7 +7,7 @@ use velt::prelude::*;
 static BALLAST: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/ballast.bin"));
 
 /// What changed in this build – so a screenshot shows which version runs.
-const WHATS_NEW: &str = "First release";
+const WHATS_NEW: &str = "Installed by the Windows updater";
 
 fn update_banner() -> Element {
     match update_status() {
