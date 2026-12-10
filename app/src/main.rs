@@ -69,7 +69,7 @@ fn main() {
                     )
                     .child(caption(format!(
                         "What's new: {WHATS_NEW} · payload {} MB · Cargo version {}",
-                        BALLAST.len() >> 20,
+                        std::hint::black_box(BALLAST).len() >> 20,
                         env!("CARGO_PKG_VERSION")
                     )))
                     .child(update_banner()),
